@@ -1,0 +1,39 @@
+{
+    "name": "دفتر — كل حاجة في مكان واحد",
+    "short_name": "دفتر",
+    "description": "مصروفات، ميزانية، ملاحظات، تذكيرات، كتب، أفكار فيديوهات، تقديمات وظائف، عادات، اشتراكات وطلبات البيت في تطبيق واحد.",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f5f5f4",
+    "theme_color": "#0f766e",
+    "categories": ["productivity", "finance", "lifestyle"],
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        { "name": "مصروف جديد", "url": "/expenses/create" },
+        { "name": "ملاحظة جديدة", "url": "/notes/create" },
+        { "name": "طلبات البيت", "url": "/household" }
+    ]
+}
