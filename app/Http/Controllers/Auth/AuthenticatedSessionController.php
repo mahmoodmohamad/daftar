@@ -29,6 +29,16 @@ class AuthenticatedSessionController extends Controller
             ]);
         }
 
+        if (! $request->user()->is_active) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'الحساب ده متوقف. كلم الأدمن.',
+            ]);
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));
