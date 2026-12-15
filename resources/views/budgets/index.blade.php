@@ -79,6 +79,16 @@
 
                 <button type="submit" class="btn-primary w-full">حفظ الميزانية</button>
             </form>
+
+            @if ($summary['budget'])
+                <form method="POST" action="{{ route('budgets.destroy') }}" class="mt-2"
+                      onsubmit="return confirm('حذف ميزانية الشهر؟')">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" name="month" value="{{ $month->format('Y-m') }}">
+                    <button type="submit" class="btn-danger w-full">حذف ميزانية الشهر</button>
+                </form>
+            @endif
         </x-card>
     </div>
 
