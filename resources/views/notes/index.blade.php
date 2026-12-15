@@ -41,6 +41,9 @@
                         <span>{{ $note->category?->name ?? 'بدون تصنيف' }}</span>
                         <span>{{ $note->updated_at->translatedFormat('j M') }}</span>
                     </div>
+                    <div class="mt-3 flex justify-end">
+                        <x-row-actions :edit="route('notes.edit', $note)" :destroy="route('notes.destroy', $note)" label="الملاحظة" />
+                    </div>
                 </article>
             @endforeach
         </div>
