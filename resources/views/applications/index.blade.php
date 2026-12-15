@@ -62,10 +62,13 @@
                             <td class="px-4 py-2.5">
                                 <x-status :value="$application->status" :map="\App\Models\JobApplication::STATUSES" :tones="['offer' => 'bg-emerald-50 text-emerald-700', 'interview' => 'bg-amber-50 text-amber-700', 'rejected' => 'bg-red-50 text-red-700', 'screening' => 'bg-sky-50 text-sky-700', 'applied' => 'bg-stone-100 text-stone-600', 'withdrawn' => 'bg-stone-100 text-stone-500']" />
                             </td>
-                            <td class="px-4 py-2.5 text-end">
-                                @if ($application->url)
-                                    <a href="{{ $application->url }}" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700 hover:underline">الإعلان</a>
-                                @endif
+                            <td class="px-4 py-2.5">
+                                <div class="flex items-center justify-end gap-2">
+                                    @if ($application->url)
+                                        <a href="{{ $application->url }}" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700 hover:underline">الإعلان</a>
+                                    @endif
+                                    <x-row-actions :edit="route('applications.edit', $application)" :destroy="route('applications.destroy', $application)" label="التقديم" />
+                                </div>
                             </td>
                         </tr>
                     @endforeach
