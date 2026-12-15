@@ -45,6 +45,10 @@
                     @if ($book->rating)
                         <p class="mt-2 text-xs text-amber-600">{{ str_repeat('★', (int) $book->rating) }}</p>
                     @endif
+
+                    <div class="mt-3 flex justify-end">
+                        <x-row-actions :edit="route('books.edit', $book)" :destroy="route('books.destroy', $book)" label="الكتاب" />
+                    </div>
                 </div>
             @endforeach
         </div>
