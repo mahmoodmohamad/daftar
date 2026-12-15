@@ -13,6 +13,7 @@
         ['route' => 'reports.index', 'label' => 'تقارير', 'icon' => 'chart'],
         ['route' => 'budgets.index', 'label' => 'الميزانية', 'icon' => 'chart'],
         ['route' => 'categories.index', 'label' => 'تصنيفات', 'icon' => 'tag'],
+        ['route' => 'projects.index', 'label' => 'المشاريع', 'icon' => 'briefcase'],
     ];
 
     $isActive = fn (string $route) => request()->routeIs($route) || request()->routeIs(str_replace('.index', '.*', $route));
