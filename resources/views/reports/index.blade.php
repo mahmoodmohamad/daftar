@@ -13,7 +13,7 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px">
         <div class="card">
             <p class="text-xs text-stone-500">إجمالي المصروفات</p>
             <p class="mt-1 text-xl font-bold text-stone-900">{{ number_format($total, 2) }} <span class="text-sm font-medium text-stone-500">ج.م</span></p>
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-2">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
         <x-card title="المصروف حسب الشهر">
             @php
                 $maxMonth = max($monthly->max('value') ?? 0, 1);
@@ -44,12 +44,12 @@
             @if ($monthly->isEmpty())
                 <x-empty title="مفيش بيانات في الفترة دي" hint="غيّر التاريخ من فوق." icon="chart" />
             @else
-                <div class="flex h-48 items-end gap-2">
+                <div style="display:flex;align-items:flex-end;gap:6px;height:200px">
                     @foreach ($monthly as $row)
-                        <div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                            <span class="text-[10px] text-stone-500">{{ $row['value'] > 0 ? number_format($row['value'], 0) : '' }}</span>
-                            <div class="w-full rounded-t-lg bg-brand-600" style="height: {{ max(2, (int) round($row['value'] / $maxMonth * 100)) }}%"></div>
-                            <span class="shrink-0 text-[10px] text-stone-500">{{ $row['short'] }}</span>
+                        <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;flex:1;height:100%">
+                            <span style="font-size:10px;color:#78716c">{{ $row['value'] > 0 ? number_format($row['value'], 0) : '' }}</span>
+                            <div style="width:100%;background:#0f766e;border-radius:8px 8px 0 0;min-height:3px;height: {{ max(2, (int) round($row['value'] / $maxMonth * 100)) }}%"></div>
+                            <span style="font-size:10px;color:#78716c;flex-shrink:0">{{ $row['short'] }}</span>
                         </div>
                     @endforeach
                 </div>
@@ -83,7 +83,7 @@
                     });
                 @endphp
                 <div class="flex flex-wrap items-center gap-6">
-                    <svg viewBox="0 0 160 160" class="h-44 w-44 shrink-0">
+                    <svg viewBox="0 0 160 160" style="width:170px;height:170px;flex-shrink:0">
                         <circle cx="80" cy="80" r="{{ $radius }}" fill="none" stroke="#f5f5f4" stroke-width="22" />
                         @foreach ($segments as $segment)
                             <circle cx="80" cy="80" r="{{ $radius }}" fill="none"
@@ -95,12 +95,12 @@
                         <text x="80" y="76" text-anchor="middle" fill="#78716c" font-size="10">الإجمالي</text>
                         <text x="80" y="92" text-anchor="middle" fill="#1c1917" font-size="13" font-weight="700">{{ number_format($catTotal, 0) }}</text>
                     </svg>
-                    <ul class="min-w-0 flex-1 space-y-1.5 text-sm">
+                    <ul style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px">
                         @foreach ($segments as $segment)
-                            <li class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $segment['color'] }}"></span>
+                            <li style="display:flex;align-items:center;gap:8px">
+                                <span style="width:10px;height:10px;border-radius:9999px;flex-shrink:0;background-color: {{ $segment['color'] }}"></span>
                                 <span class="min-w-0 flex-1 truncate text-stone-700">{{ $segment['name'] }}</span>
-                                <span class="text-xs text-stone-500">{{ $segment['percent'] }}%</span>
+                                <span style="font-size:12px;color:#78716c">{{ $segment['percent'] }}%</span>
                             </li>
                         @endforeach
                     </ul>
@@ -117,11 +117,11 @@
                     return round($x, 2).','.round(100 - ($row['value'] / $maxDaily * 100), 2);
                 })->implode(' ');
             @endphp
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="h-44 w-full">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:170px;display:block">
                 <polygon points="0,100 {{ $points }} 100,100" fill="rgba(15,118,110,0.10)" />
                 <polyline points="{{ $points }}" fill="none" stroke="#0f766e" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
             </svg>
-            <div class="mt-1 flex justify-between text-[10px] text-stone-500">
+            <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:11px;color:#78716c">
                 <span>{{ $daily->first()['label'] ?? '' }}</span>
                 <span>أعلى يوم: {{ number_format($daily->max('value') ?? 0, 2) }} ج.م</span>
                 <span>{{ $daily->last()['label'] ?? '' }}</span>
@@ -138,15 +138,15 @@
                 @php
                     $topValue = max($topCats->max('value') ?? 0, 1);
                 @endphp
-                <ul class="space-y-3">
+                <ul style="display:flex;flex-direction:column;gap:12px">
                     @foreach ($topCats as $row)
                         <li>
                             <div class="mb-1 flex items-center justify-between text-xs">
                                 <span class="font-medium text-stone-700">{{ $row['name'] }}</span>
                                 <span class="text-stone-500">{{ number_format($row['value'], 2) }} ج.م · {{ $row['count'] }} مرة</span>
                             </div>
-                            <div class="h-2 w-full overflow-hidden rounded-full bg-stone-100">
-                                <div class="h-full rounded-full" style="width: {{ max(2, (int) round($row['value'] / $topValue * 100)) }}%; background-color: {{ $row['color'] }}"></div>
+                            <div style="height:8px;width:100%;border-radius:9999px;background:#f5f5f4;overflow:hidden">
+                                <div style="height:100%;border-radius:9999px;width: {{ max(2, (int) round($row['value'] / $topValue * 100)) }}%; background-color: {{ $row['color'] }}"></div>
                             </div>
                         </li>
                     @endforeach
@@ -161,7 +161,7 @@
                 @php
                     $maxBudget = max($budgetSeries->max('budget'), $budgetSeries->max('actual'), 1);
                 @endphp
-                <ul class="space-y-4">
+                <ul style="display:flex;flex-direction:column;gap:16px">
                     @foreach ($budgetSeries as $row)
                         <li>
                             <div class="mb-1 flex items-center justify-between text-xs">
@@ -171,18 +171,17 @@
                                 </span>
                             </div>
                             <div class="space-y-1">
-                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
-                                    <div class="h-full rounded-full bg-stone-400" style="width: {{ max(2, (int) round($row['budget'] / $maxBudget * 100)) }}%"></div>
+                                <div style="height:10px;width:100%;border-radius:9999px;background:#f5f5f4;overflow:hidden">
+                                    <div style="height:100%;border-radius:9999px;background:#a8a29e;width: {{ max(2, (int) round($row['budget'] / $maxBudget * 100)) }}%"></div>
                                 </div>
-                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
-                                    <div @class(['h-full rounded-full', 'bg-red-500' => $row['actual'] > $row['budget'], 'bg-brand-600' => $row['actual'] <= $row['budget']])
-                                         style="width: {{ max(2, (int) round($row['actual'] / $maxBudget * 100)) }}%"></div>
+                                <div style="height:10px;width:100%;border-radius:9999px;background:#f5f5f4;overflow:hidden">
+                                    <div style="height:100%;border-radius:9999px;width: {{ max(2, (int) round($row['actual'] / $maxBudget * 100)) }}%; background-color: {{ $row['actual'] > $row['budget'] ? '#ef4444' : '#0f766e' }}"></div>
                                 </div>
                             </div>
                         </li>
                     @endforeach
                 </ul>
-                <p class="mt-3 text-[11px] text-stone-500">الشريط الرمادي = الميزانية، والملون = الفعلي.</p>
+                <p style="margin-top:12px;font-size:11px;color:#78716c">الشريط الرمادي = الميزانية، والملون = الفعلي.</p>
             @endif
         </x-card>
 
@@ -190,15 +189,15 @@
             @if ($habitStats->isEmpty())
                 <x-empty title="مفيش عادات مسجلة" hint="ضيف عادة من صفحة العادات." icon="fire" />
             @else
-                <ul class="space-y-3">
+                <ul style="display:flex;flex-direction:column;gap:12px">
                     @foreach ($habitStats as $row)
                         <li>
                             <div class="mb-1 flex items-center justify-between text-xs">
                                 <span class="font-medium text-stone-700">{{ $row['name'] }}</span>
                                 <span class="text-stone-500">{{ $row['done'] }} من ٣٠ يوم</span>
                             </div>
-                            <div class="h-2 w-full overflow-hidden rounded-full bg-stone-100">
-                                <div class="h-full rounded-full" style="width: {{ max(2, $row['rate']) }}%; background-color: {{ $row['color'] }}"></div>
+                            <div style="height:8px;width:100%;border-radius:9999px;background:#f5f5f4;overflow:hidden">
+                                <div style="height:100%;border-radius:9999px;width: {{ max(2, $row['rate']) }}%; background-color: {{ $row['color'] }}"></div>
                             </div>
                         </li>
                     @endforeach
@@ -210,15 +209,15 @@
             @php
                 $maxStatus = max($applicationStats->max('count') ?? 0, 1);
             @endphp
-            <ul class="space-y-3">
+            <ul style="display:flex;flex-direction:column;gap:12px">
                 @foreach ($applicationStats as $row)
                     <li>
                         <div class="mb-1 flex items-center justify-between text-xs">
                             <span class="font-medium text-stone-700">{{ $row['name'] }}</span>
                             <span class="text-stone-500">{{ $row['count'] }}</span>
                         </div>
-                        <div class="h-2 w-full overflow-hidden rounded-full bg-stone-100">
-                            <div class="h-full rounded-full bg-brand-600" style="width: {{ max(2, (int) round($row['count'] / $maxStatus * 100)) }}%"></div>
+                        <div style="height:8px;width:100%;border-radius:9999px;background:#f5f5f4;overflow:hidden">
+                            <div style="height:100%;border-radius:9999px;background:#0f766e;width: {{ max(2, (int) round($row['count'] / $maxStatus * 100)) }}%"></div>
                         </div>
                     </li>
                 @endforeach
