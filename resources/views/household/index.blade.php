@@ -53,6 +53,8 @@
                             <button type="submit" class="btn-ghost px-3 py-1.5 text-xs">حوّله لمصروف</button>
                         </form>
                     @endif
+
+                    <x-row-actions :edit="route('household.edit', $item)" :destroy="route('household.destroy', $item)" label="الطلب" />
                 </div>
             @endforeach
         </div>
