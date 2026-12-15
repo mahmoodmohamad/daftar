@@ -36,6 +36,15 @@
                         @csrf
                         <button type="submit" class="btn-ghost px-3 py-1.5 text-xs">تم</button>
                     </form>
+
+                    <form method="POST" action="{{ route('reminders.destroy', $reminder) }}"
+                          onsubmit="return confirm('حذف التذكير؟')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-danger px-2.5 py-1.5 text-xs" title="حذف التذكير" aria-label="حذف التذكير">
+                            <x-icon name="trash" class="h-4 w-4" />
+                        </button>
+                    </form>
                 </div>
             @endforeach
         </div>
@@ -51,6 +60,12 @@
                         <form method="POST" action="{{ route('reminders.toggle', $reminder) }}">
                             @csrf
                             <button type="submit" class="text-xs font-semibold text-stone-500 hover:text-brand-700">رجّعه</button>
+                        </form>
+                        <form method="POST" action="{{ route('reminders.destroy', $reminder) }}"
+                              onsubmit="return confirm('حذف التذكير؟')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-xs font-semibold text-red-600 hover:text-red-700">حذف</button>
                         </form>
                     </li>
                 @endforeach
