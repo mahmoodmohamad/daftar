@@ -52,6 +52,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::put('budgets', [BudgetController::class, 'update'])->name('budgets.update');
+    Route::delete('budgets', [BudgetController::class, 'destroy'])->name('budgets.destroy');
 });
 
 Route::view('offline', 'offline')->name('offline');
