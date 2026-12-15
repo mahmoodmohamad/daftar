@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Expense;
 use App\Models\Habit;
 use App\Models\HouseholdRequest;
-use App\Models\JobApplication;
 use App\Models\Note;
 use App\Models\Reminder;
 use App\Models\Subscription;
@@ -54,7 +53,6 @@ class DemoDataSeeder extends Seeder
         $this->reminders($user, $categories);
         $this->books($user, $categories);
         $this->ideas($user, $categories);
-        $this->applications($user, $categories);
         $this->habits($user);
         $this->subscriptions($user, $categories);
         $this->household($user, $categories);
@@ -239,32 +237,6 @@ class DemoDataSeeder extends Seeder
                 'hook' => $hook,
                 'status' => $status,
                 'published_url' => $url,
-            ]);
-        }
-    }
-
-    private function applications(User $user, $categories): void
-    {
-        $items = [
-            ['شركة نيل سوفت', 'Senior Laravel Developer', 'applied', 3, 'لينكدإن'],
-            ['مؤسسة كتاب', 'Backend Engineer', 'interview', 9, 'وظفني'],
-            ['أكاديمية إتقان', 'Full Stack Developer', 'screening', 6, 'لينكدإن'],
-            ['Startup Hub', 'PHP Developer', 'rejected', 14, 'مباشر'],
-            ['بيت التصميم', 'Laravel Developer', 'offer', 18, 'Mostaql'],
-            ['مجموعة الدلتا', 'Software Engineer', 'applied', 1, 'لينكدإن'],
-        ];
-
-        foreach ($items as [$company, $role, $status, $days, $source]) {
-            JobApplication::create([
-                'user_id' => $user->id,
-                'category_id' => $categories['الشغل']->id,
-                'company' => $company,
-                'role' => $role,
-                'status' => $status,
-                'source' => $source,
-                'applied_at' => now()->subDays($days)->toDateString(),
-                'follow_up_at' => in_array($status, ['applied', 'screening'], true) ? now()->addDays(2)->toDateString() : null,
-                'salary_note' => '25k–35k',
             ]);
         }
     }
