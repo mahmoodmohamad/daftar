@@ -51,4 +51,16 @@ class Expense extends Model
     {
         return $query->orderByDesc('spent_at')->orderByDesc('id');
     }
+
+    /** What to show as the row title: the note when there is one, else the stored title. */
+    public function displayTitle(): string
+    {
+        $note = trim(preg_replace('/\s+/u', ' ', (string) $this->notes));
+
+        if ($note !== '') {
+            return \Illuminate\Support\Str::limit($note, 80);
+        }
+
+        return $this->title;
+    }
 }
