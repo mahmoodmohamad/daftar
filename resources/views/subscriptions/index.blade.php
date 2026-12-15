@@ -37,6 +37,7 @@
                         <th class="px-4 py-2.5 text-start font-medium">الدورة</th>
                         <th class="px-4 py-2.5 text-start font-medium">التجديد الجاي</th>
                         <th class="px-4 py-2.5 text-start font-medium">الحالة</th>
+                        <th class="px-4 py-2.5"></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-100">
@@ -57,6 +58,11 @@
                                 @else
                                     <span class="chip bg-stone-100 text-stone-600">موقوف</span>
                                 @endif
+                            </td>
+                            <td class="px-4 py-2.5 text-end">
+                                <div class="flex justify-end">
+                                    <x-row-actions :edit="route('subscriptions.edit', $subscription)" :destroy="route('subscriptions.destroy', $subscription)" label="الاشتراك" />
+                                </div>
                             </td>
                         </tr>
                     @endforeach
