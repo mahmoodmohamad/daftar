@@ -31,6 +31,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::get('search', SearchController::class)->name('search');
+    Route::get('reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
     Route::view('more', 'more')->name('more');
 
     Route::resource('expenses', ExpenseController::class)->except('show');
