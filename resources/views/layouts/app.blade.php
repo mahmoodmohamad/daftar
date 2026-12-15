@@ -14,7 +14,12 @@
         ['route' => 'budgets.index', 'label' => 'الميزانية', 'icon' => 'chart'],
         ['route' => 'categories.index', 'label' => 'تصنيفات', 'icon' => 'tag'],
         ['route' => 'projects.index', 'label' => 'المشاريع', 'icon' => 'briefcase'],
+        ['route' => 'account.edit', 'label' => 'الحساب', 'icon' => 'card'],
     ];
+
+    if (auth()->check() && auth()->user()->isAdmin()) {
+        $links[] = ['route' => 'users.index', 'label' => 'المستخدمين', 'icon' => 'grid'];
+    }
 
     $isActive = fn (string $route) => request()->routeIs($route) || request()->routeIs(str_replace('.index', '.*', $route));
 @endphp
