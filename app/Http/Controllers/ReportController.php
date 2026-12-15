@@ -18,7 +18,13 @@ class ReportController extends Controller
         $user = $request->user();
 
         $to = $this->parseDate($request->query('to')) ?? now()->startOfDay();
-        $from = $this->parseDate($request->query('from')) ?? $to->copy()->subMonths(5)->startOfMonth();
+
+        $firstMonth = Expense::ownedBy($user)->min('spent_at');
+        $earliest = $firstMonth ? Carbon::parse($firstMonth)->startOfMonth() : $to->copy()->subMonths(5)->startOfMonth();
+        $sixMonthsBack = $to->copy()->subMonths(5)->startOfMonth();
+        $defaultFrom = $earliest->greaterThan($sixMonthsBack) ? $earliest : $sixMonthsBack;
+
+        $from = $this->parseDate($request->query('from')) ?? $defaultFrom;
         if ($from->greaterThan($to)) {
             [$from, $to] = [$to->copy(), $from->copy()];
         }
@@ -44,6 +50,7 @@ class ReportController extends Controller
             $monthly->push([
                 'label' => $cursor->translatedFormat('M Y'),
                 'short' => $cursor->translatedFormat('M'),
+                'year' => $cursor->translatedFormat('Y'),
                 'value' => (float) ($monthlyRows[$key]->total ?? 0),
                 'count' => (int) ($monthlyRows[$key]->c ?? 0),
             ]);
