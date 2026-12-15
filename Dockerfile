@@ -22,6 +22,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 RUN printf '%s\n' \
       '<VirtualHost *:80>' \
       '    DocumentRoot /var/www/html/public' \
+      '    SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on' \
       '    <Directory /var/www/html/public>' \
       '        Options FollowSymLinks' \
       '        AllowOverride All' \
