@@ -10,6 +10,7 @@
         ['route' => 'applications.index', 'label' => 'تقديمات وظائف', 'icon' => 'briefcase'],
         ['route' => 'habits.index', 'label' => 'عادات', 'icon' => 'fire'],
         ['route' => 'subscriptions.index', 'label' => 'اشتراكات', 'icon' => 'card'],
+        ['route' => 'reports.index', 'label' => 'تقارير', 'icon' => 'chart'],
         ['route' => 'budgets.index', 'label' => 'الميزانية', 'icon' => 'chart'],
         ['route' => 'categories.index', 'label' => 'تصنيفات', 'icon' => 'tag'],
     ];
