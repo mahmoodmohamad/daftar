@@ -52,6 +52,8 @@
                     @if ($idea->published_url)
                         <a href="{{ $idea->published_url }}" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700 hover:underline">الفيديو</a>
                     @endif
+
+                    <x-row-actions :edit="route('ideas.edit', $idea)" :destroy="route('ideas.destroy', $idea)" label="الفكرة" />
                 </div>
             @endforeach
         </div>
