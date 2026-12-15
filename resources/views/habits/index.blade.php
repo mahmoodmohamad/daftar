@@ -24,17 +24,20 @@
                                 {{ $row['habit']->name }}
                             </a>
                         </div>
-                        <form method="POST" action="{{ route('habits.toggle', $row['habit']) }}">
-                            @csrf
-                            <button type="submit"
-                                    @class([
-                                        'rounded-full px-3 py-1 text-xs font-semibold ring-1',
-                                        'bg-brand-700 text-white ring-brand-700' => $row['done_today'],
-                                        'bg-white text-stone-600 ring-stone-300 hover:text-brand-700' => ! $row['done_today'],
-                                    ])>
-                                {{ $row['done_today'] ? 'تم النهاردة' : 'سجّل النهاردة' }}
-                            </button>
-                        </form>
+                        <div class="flex items-center gap-1.5">
+                            <form method="POST" action="{{ route('habits.toggle', $row['habit']) }}">
+                                @csrf
+                                <button type="submit"
+                                        @class([
+                                            'rounded-full px-3 py-1 text-xs font-semibold ring-1',
+                                            'bg-brand-700 text-white ring-brand-700' => $row['done_today'],
+                                            'bg-white text-stone-600 ring-stone-300 hover:text-brand-700' => ! $row['done_today'],
+                                        ])>
+                                    {{ $row['done_today'] ? 'تم النهاردة' : 'سجّل النهاردة' }}
+                                </button>
+                            </form>
+                            <x-row-actions :edit="route('habits.edit', $row['habit'])" :destroy="route('habits.destroy', $row['habit'])" label="العادة" />
+                        </div>
                     </div>
 
                     <div class="mt-3 flex items-center gap-1.5">
