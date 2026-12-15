@@ -1,0 +1,50 @@
+name: deploy-bundle
+
+# Builds a ready-to-upload bundle (vendor/ + public/build) for shared hosting
+# that has no SSH or Composer, and publishes it as a release asset.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, bcmath, fileinfo, curl, tokenizer, xml, ctype, dom, zip
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package the app
+        run: |
+          rm -rf node_modules .git
+          zip -qr daftar-app.zip . -x '.github/*' -x 'tests/*' -x 'docs/*' -x '*.git*'
+          ls -lh daftar-app.zip
+
+      - name: Publish the bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "bundle-${GITHUB_RUN_NUMBER}" daftar-app.zip \
+            --title "Deploy bundle ${GITHUB_RUN_NUMBER}" \
+            --notes "App bundle with vendor/ and public/build for shared hosting without SSH."
