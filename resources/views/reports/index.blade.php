@@ -28,7 +28,9 @@
         </div>
         <div class="card">
             <p class="text-xs text-stone-500">أعلى شهر</p>
-            @php($topMonth = $monthly->sortByDesc('value')->first())
+            @php
+                $topMonth = $monthly->sortByDesc('value')->first();
+            @endphp
             <p class="mt-1 text-xl font-bold text-stone-900">{{ $topMonth && $topMonth['value'] > 0 ? number_format($topMonth['value'], 2) : '—' }}</p>
             <p class="text-xs text-stone-500">{{ $topMonth && $topMonth['value'] > 0 ? $topMonth['label'] : '' }}</p>
         </div>
@@ -36,7 +38,9 @@
 
     <div class="grid gap-4 lg:grid-cols-2">
         <x-card title="المصروف حسب الشهر">
-            @php($maxMonth = max($monthly->max('value') ?? 0, 1))
+            @php
+                $maxMonth = max($monthly->max('value') ?? 0, 1);
+            @endphp
             @if ($monthly->isEmpty())
                 <x-empty title="مفيش بيانات في الفترة دي" hint="غيّر التاريخ من فوق." icon="chart" />
             @else
@@ -53,7 +57,9 @@
         </x-card>
 
         <x-card title="التوزيع حسب التصنيف">
-            @php($catTotal = (float) $byCategory->sum('value'))
+            @php
+                $catTotal = (float) $byCategory->sum('value');
+            @endphp
             @if ($catTotal <= 0)
                 <x-empty title="مفيش بيانات في الفترة دي" hint="غيّر التاريخ من فوق." icon="chart" />
             @else
@@ -126,8 +132,12 @@
             @if ($byCategory->isEmpty())
                 <x-empty title="مفيش بيانات في الفترة دي" hint="غيّر التاريخ من فوق." icon="chart" />
             @else
-                @php($topCats = $byCategory->take(6))
-                @php($topValue = max($topCats->max('value') ?? 0, 1))
+                @php
+                    $topCats = $byCategory->take(6);
+                @endphp
+                @php
+                    $topValue = max($topCats->max('value') ?? 0, 1);
+                @endphp
                 <ul class="space-y-3">
                     @foreach ($topCats as $row)
                         <li>
@@ -148,7 +158,9 @@
             @if ($budgetSeries->isEmpty())
                 <x-empty title="مفيش ميزانيات في الفترة دي" hint="حدد ميزانية الشهر من صفحة الميزانية." icon="chart" />
             @else
-                @php($maxBudget = max($budgetSeries->max('budget'), $budgetSeries->max('actual'), 1))
+                @php
+                    $maxBudget = max($budgetSeries->max('budget'), $budgetSeries->max('actual'), 1);
+                @endphp
                 <ul class="space-y-4">
                     @foreach ($budgetSeries as $row)
                         <li>
@@ -195,7 +207,9 @@
         </x-card>
 
         <x-card title="تقديمات الوظائف حسب الحالة">
-            @php($maxStatus = max($applicationStats->max('count') ?? 0, 1))
+            @php
+                $maxStatus = max($applicationStats->max('count') ?? 0, 1);
+            @endphp
             <ul class="space-y-3">
                 @foreach ($applicationStats as $row)
                     <li>
