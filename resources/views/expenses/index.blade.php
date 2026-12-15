@@ -45,7 +45,7 @@
                     @foreach ($expenses as $expense)
                         <tr class="hover:bg-stone-50/70">
                             <td class="px-4 py-2.5">
-                                <a href="{{ route('expenses.edit', $expense) }}" class="font-medium text-stone-800 hover:text-brand-700">{{ $expense->title }}</a>
+                                <a href="{{ route('expenses.edit', $expense) }}" class="font-medium text-stone-800 hover:text-brand-700">{{ $expense->displayTitle() }}</a>
                                 @if ($expense->household_request_id)
                                     <span class="chip ms-2 bg-brand-50 text-brand-700">من طلبات البيت</span>
                                 @endif
@@ -62,13 +62,11 @@
                             </td>
                             <td class="px-4 py-2.5 text-stone-600">{{ $expense->spent_at->translatedFormat('j M Y') }}</td>
                             <td class="px-4 py-2.5 font-semibold text-stone-800">{{ \App\Support\Money::format($expense->amount, $expense->currency) }}</td>
-                            <td class="px-4 py-2.5 text-end">
-                                <form method="POST" action="{{ route('expenses.destroy', $expense) }}"
-                                      onsubmit="return confirm('متأكد إنك عايز تحذف المصروف ده؟')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-xs font-semibold text-red-600 hover:underline">حذف</button>
-                                </form>
+                            <td class="px-4 py-2.5">
+                                <div class="flex justify-end">
+                                    <x-row-actions :edit="route('expenses.edit', $expense)" :destroy="route('expenses.destroy', $expense)"
+                                                   label="المصروف" confirm="متأكد إنك عايز تحذف المصروف ده؟" />
+                                </div>
                             </td>
                         </tr>
                     @endforeach
