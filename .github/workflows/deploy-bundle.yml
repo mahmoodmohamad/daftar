@@ -46,5 +46,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "bundle-${GITHUB_RUN_NUMBER}" daftar-app.zip \
+            --repo "${{ github.repository }}" \
             --title "Deploy bundle ${GITHUB_RUN_NUMBER}" \
             --notes "App bundle with vendor/ and public/build for shared hosting without SSH."
