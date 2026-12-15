@@ -46,13 +46,18 @@
             @else
                 <div style="display:flex;align-items:flex-end;gap:6px;height:200px">
                     @foreach ($monthly as $row)
+                        @php
+                            $isTop = $row['value'] > 0 && $row['value'] === $maxMonth;
+                        @endphp
                         <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;flex:1;height:100%">
-                            <span style="font-size:10px;color:#78716c">{{ $row['value'] > 0 ? number_format($row['value'], 0) : '' }}</span>
-                            <div style="width:100%;background:#0f766e;border-radius:8px 8px 0 0;min-height:3px;height: {{ max(2, (int) round($row['value'] / $maxMonth * 100)) }}%"></div>
-                            <span style="font-size:10px;color:#78716c;flex-shrink:0">{{ $row['short'] }}</span>
+                            <span style="font-size:10px;color:{{ $isTop ? '#0f766e' : '#78716c' }};font-weight:{{ $isTop ? '700' : '400' }}">{{ $row['value'] > 0 ? number_format($row['value'], 0) : '' }}</span>
+                            <div style="width:100%;background:{{ $isTop ? '#0b5d55' : '#0f766e' }};border-radius:8px 8px 0 0;min-height:3px;height: {{ max(2, (int) round($row['value'] / $maxMonth * 100)) }}%"></div>
+                            <span style="font-size:10px;color:#57534e;flex-shrink:0;white-space:nowrap">{{ $row['short'] }}</span>
+                            <span style="font-size:9px;color:#a8a29e;flex-shrink:0">{{ $row['year'] }}</span>
                         </div>
                     @endforeach
                 </div>
+                <p style="margin-top:10px;font-size:11px;color:#78716c">من اليمين (الأقدم) لليسار (الأحدث) — الشهر الأعلى بلون أغمق.</p>
             @endif
         </x-card>
 
