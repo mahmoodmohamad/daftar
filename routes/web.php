@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BookController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\NoteController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VideoIdeaController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,7 +30,7 @@ Route::middleware('guest')->group(function (): void {
     Route::post('register', [RegisteredUserController::class, 'store'])->name('register.store');
 });
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::get('dashboard', DashboardController::class)->name('dashboard');
@@ -52,6 +54,14 @@ Route::middleware('auth')->group(function (): void {
     Route::post('reminders/{reminder}/toggle', [ReminderController::class, 'toggle'])->name('reminders.toggle');
     Route::post('habits/{habit}/toggle', [HabitController::class, 'toggle'])->name('habits.toggle');
     Route::post('household/{householdRequest}/convert', [HouseholdRequestController::class, 'convert'])->name('household.convert');
+
+    Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('account/password', [AccountController::class, 'updatePassword'])->name('account.password');
+
+    Route::middleware('admin')->group(function (): void {
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::post('users/{user}/toggle', [UserController::class, 'toggle'])->name('users.toggle');
+    });
 
     Route::get('budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::put('budgets', [BudgetController::class, 'update'])->name('budgets.update');
