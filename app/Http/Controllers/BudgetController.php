@@ -33,6 +33,16 @@ class BudgetController extends Controller
             ->with('status', 'تم تحديث ميزانية '.$month->translatedFormat('F Y').'.');
     }
 
+    public function destroy(Request $request): RedirectResponse
+    {
+        $month = Carbon::createFromFormat('Y-m', $request->string('month')->toString())->startOfMonth();
+
+        Budget::ownedBy($request->user())->forMonth($month)->delete();
+
+        return redirect()->route('budgets.index', ['month' => $month->format('Y-m')])
+            ->with('status', 'تم حذف ميزانية '.$month->translatedFormat('F Y').'.');
+    }
+
     private function month(Request $request): Carbon
     {
         $raw = (string) $request->query('month', '');
